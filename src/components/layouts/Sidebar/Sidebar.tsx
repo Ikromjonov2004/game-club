@@ -1,22 +1,21 @@
 import Menu from "@/components/common/Menu/Menu";
-import { Gamepad2 } from "lucide-react";
+import { Building2 } from "lucide-react";
 
 
 
-
-function Sidebar() {
-    
-    
+function Sidebar({ collapsed = false, className }: { collapsed?: boolean; className?: string }) {
     return (
-        <div className="min-w-72 border-r-2 px-1 py-4 ">
-            <h1 className="font-bold text-2xl flex items-center justify-center gap-2 mb-4">
-                <Gamepad2 size={40} /> Game club
-            </h1>
+        <div className={className}>
+            <div className={collapsed ? "px-2 py-4" : "px-3 py-4"}>
+                <h1 className={collapsed ? "font-bold text-2xl flex items-center justify-center gap-2 mb-4" : "font-bold text-2xl flex items-center justify-center gap-2 mb-4"}>
+                    <Building2 size={32} />
+                    {!collapsed && <span>DentWork Clinic</span>}
+                </h1>
 
-           <Menu />
+                <Menu showLabels={!collapsed} />
+            </div>
         </div>
     );
-
 }
 
 export default Sidebar

@@ -1,48 +1,64 @@
-
 "use client"
 
 import { Button } from "@/components/ui/button";
-import { ChartLine, DoorOpen, Gamepad2, LucideIcon } from "lucide-react";
+import { Calendar, Users, Clock, FileText, Settings, LucideIcon } from "lucide-react";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
+import { useAppSettings } from "@/components/common/AppSettingsProvider/AppSettingsProvider";
 
 interface MenuItem {
     text: string;
     href: string;
     icon: LucideIcon;
+    adminOnly?: boolean;
 }
 
 const menu: MenuItem[] = [
     {
-        text: "Asosiy",
+        text: "main",
         href: "/dashboard",
-        icon: ChartLine,
+        icon: Calendar,
     },
     {
-        text: "Xonalar",
+        text: "rooms",
         href: "/dashboard/rooms",
-        icon: DoorOpen,
+        icon: Users,
+    },
+    {
+        text: "sessions",
+        href: "/dashboard/sessions",
+        icon: Clock,
+    },
+    {
+        text: "reports",
+        href: "/dashboard/reports",
+        icon: FileText,
+        adminOnly: true,
+    },
+    {
+        text: "settings",
+        href: "/dashboard/settings",
+        icon: Settings,
     },
 ];
 
-
-
-function Menu() {
+function Menu({ showLabels = true }: { showLabels?: boolean }) {
 
     const pathname = usePathname();
+    const { t, settings } = useAppSettings();
 
   return (
      <nav>
                 <ul className="flex flex-col gap-2">
-                    {menu.map(menuItem => {
+                    {menu.filter((m) => !m.adminOnly || settings.role === "admin").map(menuItem => {
                         let Icon = menuItem.icon;
                         return (
                             <li key={menuItem.href}>
                                <Link href={menuItem.href}>
-                                 <Button className="w-full justify-start" variant={pathname === menuItem.href ? "default" : "outline"}>
+                                 <Button className={showLabels ? "w-full justify-start" : "w-full justify-center px-0"} variant={pathname === menuItem.href ? "default" : "outline"}>
                                     <Icon />
-                                    <span>{menuItem.text}</span>
+                                    {showLabels && <span>{t(menuItem.text)}</span>}
                                  </Button>
                                </Link>
                             </li>

@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Trash2Icon } from "lucide-react"
 import { useDeleteRoom } from "@/hooks/useDeleteRoom"
+import { toast } from "@/lib/toast"
+import { useAppSettings } from "@/components/common/AppSettingsProvider/AppSettingsProvider"
 
 type Props = {
     open: boolean;
@@ -21,9 +23,13 @@ type Props = {
 
 export function DeleteItem({open, setOpen, roomId}: Props) {
   const { deleteRoom } = useDeleteRoom();
+  const { t } = useAppSettings();
 
-  const handleDelete = () => {
-    deleteRoom(roomId);
+  const handleDelete = async () => {
+    await deleteRoom(roomId);
+    toast({
+      title: t("toast_room_deleted"),
+    });
     setOpen(false);
   }
   return (
@@ -33,14 +39,14 @@ export function DeleteItem({open, setOpen, roomId}: Props) {
           <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
             <Trash2Icon />
           </AlertDialogMedia>
-          <AlertDialogTitle>Rostdan ham o'chirmoqchimisiz?</AlertDialogTitle>
+          <AlertDialogTitle>{t("delete_confirm_title")}</AlertDialogTitle>
           <AlertDialogDescription>
-            Agar ushbu element o'chirilgan bo'lsa, uning ma'lumotlar qayta tiklab bo'lmaydi!
+            {t("delete_confirm_desc")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel variant="outline">Bekor qilish</AlertDialogCancel>
-          <AlertDialogAction onClick={handleDelete} variant="destructive">O'chirish</AlertDialogAction>
+          <AlertDialogCancel variant="outline">{t("cancel")}</AlertDialogCancel>
+          <AlertDialogAction onClick={handleDelete} variant="destructive">{t("delete")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

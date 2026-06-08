@@ -1,7 +1,5 @@
-
 import { RoomsModal } from "@/components/common/RoomsModal/RoomsModal"
 import RoomsList from "@/components/common/RoomsList/RoomsList"         
-import { RoomsCommand } from "@/components/common/RoomsCommand/RoomsCommand"                
 
 
 function Rooms () {

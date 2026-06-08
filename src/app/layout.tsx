@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/common/ThemeProvider/ThemeProvider";
+import { Toaster } from "@/components/ui/toaster";
+import { AppSettingsProvider } from "@/components/common/AppSettingsProvider/AppSettingsProvider";
 
 
 const poppins = Poppins({
@@ -20,8 +22,8 @@ const poppins = Poppins({
 // });
 
 export const metadata: Metadata = {
-  title: "Game club",
-  description: "game club - crm, dashboard system",
+  title: "DentWork Clinic",
+  description: "DentWork Clinic - dental clinic management system",
 };
 
 export default function RootLayout({
@@ -35,10 +37,14 @@ export default function RootLayout({
         className={`${poppins.className} antialiased w-full h-screen`}
       >
         <ThemeProvider 
-            attribute={"class"} 
-            defaultTheme="light" 
+            attribute="class" 
+            defaultTheme="system" 
+            enableSystem
             disableTransitionOnChange>
-          {children}
+          <AppSettingsProvider>
+            {children}
+            <Toaster />
+          </AppSettingsProvider>
         </ThemeProvider>
       </body>
     </html>
